@@ -1,0 +1,137 @@
+@host = http://localhost:5000/api
+@sportId = 6b1ace4d5d1000ec1a72fd1a
+@carId = {{newCar.response.body.data._id}}
+
+### Створити авто
+# @name newCar
+POST {{host}}/cars
+Content-Type: application/json
+
+{ "brand": "BMW", "model": "M3", "year": 2022, "color": "Black", "engine_type": "petrol", "bodywork_type": "sedan", "gear_type": "automatic", "typeId": "{{sportId}}" }
+
+### Усі авто
+GET {{host}}/cars
+
+### Пагінація: сторінка 2 по 2
+GET {{host}}/cars?page=2&limit=2
+
+### За брендом
+GET {{host}}/cars?brand=bmw
+
+### Бренд великими літерами
+GET {{host}}/cars?brand=BMW
+
+### За кольором
+GET {{host}}/cars?color=black
+
+### Бренд і колір
+GET {{host}}/cars?brand=bmw&color=black
+
+### Авто за id
+GET {{host}}/cars/{{carId}}
+
+### Змінити колір
+PATCH {{host}}/cars/{{carId}}
+Content-Type: application/json
+
+{ "color": "Red" }
+
+### Кількість авто кожного типу
+GET {{host}}/cars/stats/types
+
+### Авто типу sport
+GET {{host}}/cars/types/sport
+
+### Авто типу SPORT великими літерами
+GET {{host}}/cars/types/SPORT
+
+### Неіснуючий тип
+GET {{host}}/cars/types/bus
+
+### Завантажити логотип
+PATCH {{host}}/cars/{{carId}}/logo
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="logo"; filename="logo.png"
+Content-Type: image/png
+
+< ../test-images/logo.png
+------FormBoundary--
+
+### Порожнє тіло
+POST {{host}}/cars
+Content-Type: application/json
+
+{}
+
+### Неіснуючий typeId
+POST {{host}}/cars
+Content-Type: application/json
+
+{ "brand": "Audi", "model": "A4", "year": 2020, "color": "white", "engine_type": "diesel", "bodywork_type": "sedan", "gear_type": "manual", "typeId": "675f1c2a9b1e8a3f4c2d1e0a" }
+
+### Кривий typeId
+POST {{host}}/cars
+Content-Type: application/json
+
+{ "brand": "Audi", "model": "A4", "year": 2020, "color": "white", "engine_type": "diesel", "bodywork_type": "sedan", "gear_type": "manual", "typeId": "abc" }
+
+### Поганий рік і двигун
+POST {{host}}/cars
+Content-Type: application/json
+
+{ "brand": "Audi", "model": "A4", "year": 1500, "color": "white", "engine_type": "steam", "bodywork_type": "sedan", "gear_type": "manual", "typeId": "{{sportId}}" }
+
+### Рік з майбутнього при оновленні
+PATCH {{host}}/cars/{{carId}}
+Content-Type: application/json
+
+{ "year": 3000 }
+
+### Сторінка 0
+GET {{host}}/cars?page=0
+
+### limit не число
+GET {{host}}/cars?limit=abc
+
+### Логотип не картинка
+PATCH {{host}}/cars/{{carId}}/logo
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="logo"; filename="notes.txt"
+Content-Type: text/plain
+
+< ./types.http
+------FormBoundary--
+
+### Логотип без файлу
+PATCH {{host}}/cars/{{carId}}/logo
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="comment"
+
+no file here
+------FormBoundary--
+
+### Поле називається не logo
+PATCH {{host}}/cars/{{carId}}/logo
+Content-Type: multipart/form-data; boundary=----FormBoundary
+
+------FormBoundary
+Content-Disposition: form-data; name="image"; filename="logo.png"
+Content-Type: image/png
+
+< ../test-images/logo.png
+------FormBoundary--
+
+### Кривий id авто
+GET {{host}}/cars/123
+
+### Неіснуюче авто
+GET {{host}}/cars/675f1c2a9b1e8a3f4c2d1e0a
+
+### Видалити авто
+DELETE {{host}}/cars/{{carId}}

@@ -1,0 +1,93 @@
+@host = http://localhost:5000/api
+@sportId = 6b1ace4d5d1000ec1a72fd1a
+
+### Тип truck
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "truck", "description": "Вантажні" }
+
+### Тип passenger
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "passenger", "description": "Легкові" }
+
+### Тип jeep
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "jeep", "description": "Джипи" }
+
+### Тип crossover
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "crossover", "description": "Кросовери" }
+
+### Тип sport
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "sport", "description": "Спортивні" }
+
+### Тип military
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "military", "description": "Військові" }
+
+### Тип concept
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "concept", "description": "Концепти" }
+
+### Усі типи
+GET {{host}}/types
+
+### Тип за id
+GET {{host}}/types/{{sportId}}
+
+### Оновити опис типу
+PATCH {{host}}/types/{{sportId}}
+Content-Type: application/json
+
+{ "description": "Спортивні авто" }
+
+### Створити тимчасовий тип
+# @name tempType
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "temp", "description": "Тимчасовий" }
+
+### Видалити тимчасовий тип
+DELETE {{host}}/types/{{tempType.response.body.data._id}}
+
+### Дубль назви
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": " SPORT " }
+
+### Порожнє тіло
+POST {{host}}/types
+Content-Type: application/json
+
+{}
+
+### Назва довша за 32 символи
+POST {{host}}/types
+Content-Type: application/json
+
+{ "name": "abcdefghijklmnopqrstuvwxyzabcdefghij" }
+
+### Кривий id
+GET {{host}}/types/123
+
+### Неіснуючий id
+GET {{host}}/types/675f1c2a9b1e8a3f4c2d1e0a
+
+### Видалити тип, до якого прив'язані авто
+DELETE {{host}}/types/{{sportId}}
